@@ -30,24 +30,33 @@ There are 3 Containers for this workshop
 After installing all that is needed go to your Bash/Git-Bash and do the folliowing:
 
 1. Clone the repository
+
 ``
 $ git clone https://github.com/ajohnsc/intro-to-network-security.git
 ``
 
 2. Upon Cloning you can move inside the directory
+
 ``
 $ cd intro-to-network-securty
 ``
 
 3. Run the prepare script (you need to do this once)
+
 ``
 $ bash prepare.sh
 ``
+
 4. If all goes well it will look like this if you use `docker images`
+
 ``$ docker images``
+
 ``REPOSITORY TAG IMAGE ID CREATED  SIZE``
+
 ``metasploitable-instruction latest  f1e87371393f 10 hours ago 131MB``
+
 ``metasploitable-attacker  latest  b7c6cdc5eefb 11 hours ago 1.04GB``
+
 ``tleemcjr/metasploitable2 latest  db90cb788ea1 7 years ago  1.51GB``
 
 *Note: It should have 3 images if you have a clean install of Docker*
@@ -57,9 +66,11 @@ $ bash prepare.sh
 # Start the Workshop
 
 To start the workshop run the `start.sh`  script.
+
 `` $ bash start.sh``
 
 You will see you that you are inside the attacker container if you see this as your prompt:
+
 ``root@attacker:~#``
 
 Now you can open your browser to: http://localhost:8080 to follow along with the instruction.
@@ -67,8 +78,11 @@ Now you can open your browser to: http://localhost:8080 to follow along with the
 # Stop the Workshop
 
 If you are in the attacker prompt you need to `exit` first
+
 ``root@attacker:~# exit``
+
 ``$ <- this means you are outside``
 
 Then you can stop the workshop using the `stop.sh` script.
+
 ``$ bash stop.sh``
