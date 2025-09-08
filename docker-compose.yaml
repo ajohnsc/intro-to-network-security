@@ -1,0 +1,35 @@
+services:
+  attacker:
+    build:
+      context: ./Attacker
+    container_name: attacker
+    hostname: attacker
+    tty: true
+    stdin_open: true
+    networks:
+      - secured-network
+
+  metasploitable:
+    image: tleemcjr/metasploitable2:latest
+    container_name: metasploitable
+    hostname: metasploitable
+    command: sh -c "/bin/services.sh && /bin/bash"
+    tty: true
+    networks:
+      - secured-network
+
+  instruction:
+    build:
+      context: ./Instruction
+    container_name: instruction
+    hostname: instruction
+    ports:
+      - "8080:5000"
+    networks:
+      - secured-network
+    depends_on:
+      - attacker
+      - metasploitable
+
+networks:
+  secured-network:
