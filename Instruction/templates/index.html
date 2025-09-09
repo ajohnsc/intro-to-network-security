@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Network Security</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+      pre { background-color: #f1f5f9; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; }
+      code { font-family: monospace; }
+      .markdown-content table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+      .markdown-content th, .markdown-content td { border: 1px solid #e2e8f0; padding: 0.75rem; text-align: left; }
+      .markdown-content th { background-color: #f8fafc; font-weight: 600; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 p-8">
+    <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-xl p-8">
+        <div class="markdown-content">
+            <h1>Welcome to the Introduction of Network Security</h1>
+            <p>Hi this is your instruction for the introduction of Network Security!</p>
+            <p>these are the topics that you we will have</p>
+            <ol class="list-decimal list-inside pl-4 space-y-2">
+                <li><a href="/page1" class="text-blue-600 hover:underline">Network Mapping or NMAP</a></li>
+                <li><a href="/page2" class="text-blue-600 hover:underline">FTP Port 21</a></li>
+                <li><a href="/page3" class="text-blue-600 hover:underline">SSH Port 22</a></li>
+                <li><a href="/page4" class="text-blue-600 hover:underline">Telnet Port 23</a></li>
+                <li><a href="/page5" class="text-blue-600 hover:underline">HTTP Port 80</a></li>
+                <li><a href="/page6" class="text-blue-600 hover:underline">SAMBA Port 445</a></li>
+            </ol>
+            <p>These are the 3 Containers for this workshop</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>IP Address</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Attacker</td>
+                        <td>{{ attacker_ip }}</td>
+                        <td>This is an Ubuntu 24.04 machine with Metasploit-framework installed</td>
+                    </tr>
+                    <tr>
+                        <td>Metasploitable</td>
+                        <td>{{ metasploitable_ip }}</td>
+                        <td>This is a purposefully vulnerable container for us to test Metasploit framework</td>
+                    </tr>
+                    <tr>
+                        <td>Instruction</td>
+                        <td>This is the container</td>
+                        <td>This is the container where this instruction lives</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
+

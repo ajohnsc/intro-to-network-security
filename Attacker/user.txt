@@ -1,0 +1,6 @@
+user
+admin
+useradmin
+msfadmin
+root
+toor

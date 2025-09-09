@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Mapping</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body { font-family: 'Inter', sans-serif; }
+      pre { background-color: #f1f5f9; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; }
+      code { font-family: monospace; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 p-8">
+    <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-xl p-8">
+        <a href="/" class="text-blue-600 hover:underline mb-6 block">&larr; Go Back</a>
+        <div class="markdown-content">
+            <h1>Network Mapping</h1>
+            <p>This workshop will guide you through using <strong>Nmap</strong>, a powerful and versatile tool for network discovery and security auditing. We'll start with the basics and progressively move to more advanced techniques. This foundational knowledge is crucial for anyone interested in cybersecurity, and it directly supports later activities with frameworks like <strong>Metasploit</strong>.</p>
+            <ol class="list-decimal list-inside pl-4 space-y-4">
+                <li>
+                    <p>You can check your ip first</p>
+                    <pre><code class="language-bash">root@attacker:~# ifconfig</code></pre>
+                    <p>In this workshop you will be in the ip set of <code>172.18.0.0/16</code></p>
+                </li>
+                <li>
+                    <p>Using `nmap` you can check all IPs that are open using Ping scan, Ping Scan will basically do a `ping` command to all of the IPs from `172.18.0.1-172.18.255.254`</p>
+                    <pre><code class="language-bash">root@attacker:~# nmap -sn 172.18.0.0/16</code></pre>
+                    <p><code>-sn</code> <em>S</em>kip <em>N</em>on-portscan, which is faster but will do only a `ping` checking if we can reach it.</p>
+                </li>
+                <li>
+                    <p>Now we can do a Basic port scan using `nmap`</p>
+                    <pre><code class="language-bash">root@attacker:~# nmap {{ metasploitable_ip }}</code></pre>
+                    <p>This will port scan all open ports in {{ metasploitable_ip }}</p>
+                </li>
+                <li>
+                    <p>And we can scan a specific port to get the service and version</p>
+                    <pre><code class="language-bash">root@attacker:~# nmap -sV -p 21 {{ metasploitable_ip }}</code></pre>
+                    <p><code>-sV</code> <em>S</em>ervice <em>V</em>ersion to get what version that the service is running</p>
+                    <p><code>-p 21</code> <em>P</em>ort 21, which is an FTP service.</p>
+                </li>
+            </ol>
+        </div>
+    </div>
+</body>
+</html>
+
