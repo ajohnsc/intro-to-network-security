@@ -11,11 +11,11 @@ RUN apt-get update && \
 
 WORKDIR /root
 
-COPY msfscript.sh /root/msfscript.sh
-
 RUN git clone https://gitlab.com/exploit-database/exploitdb.git /opt/exploit-database && \
     ln -sf /opt/exploit-database/searchsploit /usr/local/bin/searchsploit && \
-    bash /root/msfscript.sh && \
+    curl https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > msfinstall  && \
+    chmod 755 msfinstall && \
+    /root/msfinstall && \
     rm /root/*
 
 COPY user.txt /root/user.txt
