@@ -46,6 +46,7 @@ $ cd intro-to-network-securty
 ``
 $ bash prepare.sh
 ``
+
 *NOTE: this script needs stable internet access, and takes roughly 30 mins - 1 hour*
 
 4. If all goes well it will look like this if you use `docker images`
