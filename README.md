@@ -38,7 +38,7 @@ $ git clone https://github.com/ajohnsc/intro-to-network-security.git
 2. Upon Cloning you can move inside the directory
 
 ``
-$ cd intro-to-network-securty
+$ cd intro-to-network-security
 ``
 
 3. Run the prepare script (you need to do this once)
